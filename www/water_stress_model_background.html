@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Water Stress Model - Background Information</title>
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;      /* Default is around 16px */
+    line-height: 1.6;
+    width: 100%;
+    max-width: none;
+    margin: 40px auto;
+    padding: 0 20px;
+    color: #333;
+}
+h1 {color:#09447b;margin-bottom: 24px;
+    font-size: 24px;}
+h2 {color:#1862a7; margin-top:22px;margin-bottom:0px;
+font-size: 20px;}
+h3 {color:#5facf4; margin-top:12px;margin-bottom:0px;
+font-size: 17px;}
+
+p {text-align: justify;margin-top: 0px;margin-bottom: 5px;}
+
+.references {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 15px;
+}
+
+.references li {
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+
+</style>
+</head>
+<body>
+
+<h1>Norfolk Island Community Water Stress Model</h1>
+
+<h2>Background Information</h2>
+
+<p>
+On Norfolk Island, residents and businesses are responsible for securing their own water supply. Approximately 95% of households rely on rainwater harvesting as their primary source of water. When rainwater tank supplies are depleted, many residents supplement their water needs using groundwater.
+</p>
+
+<p>
+Because water supply is distributed among hundreds of independent household systems, it is difficult for decision-makers to assess community-wide water stress in real time or to anticipate future shortages. At present, water stress is generally inferred from recent rainfall conditions and anecdotal reports from the community.
+</p>
+
+<p>
+To help objectively inform current and future levels of residential water stress across Norfolk Island CSIRO developed the Norfolk Island Community Water Stress Model (NICWSM).
+</p>
+
+<p>
+The NICWSM simulates water stress across the residential sector by modelling approximately 780 individual household rainwater harvesting systems and aggregating the results. The online application reports four key indicators of community water stress:    
+</p>
+
+<ol>
+  <li>
+    <strong>Max. rainwater system failure</strong><br>
+    The maximum proportion of households that have no water remaining in storage during the selected period.
+  </li>
+  <br>
+
+  <li>
+    <strong>Min. storage volume (ML)</strong><br>
+    The minimum total volume of water stored in household rainwater tanks across the island during the selected period.
+  </li>
+  <br>
+
+  <li>
+    <strong>Max. daily shortfall (ML)</strong><br>
+    The maximum daily water deficit across all households during the selected period. A household shortfall occurs when the available water in storage is insufficient to meet daily water demand. If available storage exceeds demand, the household shortfall is zero.
+  </li>
+  <br>
+
+  <li>
+    <strong>Max. cumulative shortfall (ML)</strong><br>
+    The maximum accumulated water deficit across the community up to any point during the selected period.
+  </li>
+</ol>
+
+<h2>Model description</h2>
+<p>
+The NICWSM consists of approximately 780 Roof Harvested Rainwater System (RHRWS) models representing individual households.
+</p>
+<p>
+Roof catchment areas and rainwater tank capacities were derived from LiDAR and satellite imagery. Other model parameters, including household water use and effective storage volume, were estimated using statistical models based on local measurements and published literature.
+</p>
+<p>
+To account for uncertainty in model inputs and parameters, a Monte Carlo analysis was undertaken. Three hundred independent realisations of the 780-household model were generated and simulated. As a result, the NICWSM is an ensemble model, and outputs are reported as statistically plausible ranges rather than single values.
+</p>
+<p>
+The model uses daily rainfall data recorded by the Bureau of Meteorology (BoM) at Norfolk Island Airport. These records extend back to 1915. Each day at 11:00 am AEST, the NICWSM automatically retrieves the previous day's rainfall observations and reruns the model from 1915 to the present.
+</p>
+<p>
+Further information on model equations, parameter derivation, calibration, and uncertainty analysis is provided in Petheram et al. (2020).
+</p>
+
+
+<h2>User interface</h2>
+
+<h3>Rainwater stress summary tab</h3>
+<p>
+This tab summarises the results of the NICWSM using a simple semi-circular risk rating gauge, which classifies the collective status of RHRWS on Norfolk Island from Low-moderate to Critical. It takes a similar form to the Australian Fire Danger Rating scale, which many people are familiar.
+</p>
+<p>
+The classification uses the percentage of failed household rainwater tank data between 1 July 1970 and 30 June 2026 to assign 6 risk categories as described below:
+</p>
+<ul>
+  <li>Low-moderate = <10% tanks failure</li>
+  <li>High = 10% to 20% tank failure</li>
+  <li>Very high = 20% to 30% tank failure/li>
+  <li>Severe = 30% to 40% tank failure</li>
+  <li>Extreme = 40% to 50% tank failure</li>
+  <li>Catastrophic = >50% tank failure</li>
+</ul>
+
+
+
+<h3>Model output tab</h3>
+<p>
+The Model output tab allows users to configure how the model results are analysed and displayed. The following user defined options are available:
+</p>
+<ul>
+  <li><strong>Mode of operation</strong> – defines how the model is used</li>
+  <li><strong>Analysis period</strong> – the time period over which results are analysed</li>
+  <li><strong>Time step</strong> – the temporal resolution of the analysis</li>
+  <li><strong>Plot type</strong> – the type of graphical display for the model outputs</li>
+  <li><strong>Reference date</strong> – a date that can be used as a reference point for interpreting results</li>
+</ul>
+
+<h3>Model of operation</h3>
+<p>
+The online application of the NICWSM has two modes of operation (top box):
+</p>
+
+<ol>
+  <li>
+    <strong>Current mode</strong><br>
+    Current Mode compares present-day community water stress with historical conditions.
+    In this mode, the application post-processes the latest model results and provides a range of visualisation tools to help users understand current levels of water stress relative to historical observations.
+  </li>
+
+  
+
+  <li>
+    <strong>Projected mode</strong><br>
+    Projection Mode explores potential future water stress under user-selected rainfall scenarios.
+    <p>Users must specify:</p>
+    <ul>
+      <li>A projection horizon between 7 and 150 days (note the longer the projection horizon the less certain the projection)</li>
+      <li>A rainfall percentile representing future rainfall conditions</li>
+    </ul>
+
+    <p>
+      Rather than entering a specific rainfall amount, users select a rainfall percentile based on historical cumulative rainfall totals for the selected projection period using records since 1970.
+    </p>
+
+    <p>
+      Because the temporal distribution of rainfall influences rainwater storage outcomes, the model identifies the seven historical periods whose cumulative rainfall totals most closely match the selected percentile and uses their rainfall patterns to generate future projections.
+    </p>
+
+    <p>
+      Using the current model state together with these projected rainfall sequences, the model simulates community water stress to the end of the selected projection period.
+    </p>
+
+    <p>
+      <strong>Current Mode</strong> comprises <strong>300 ensemble realisations</strong>. 
+      <strong>Projection Mode</strong> expands this to <strong>2,100 realisations</strong> by combining each of the 300 model realisations with seven plausible rainfall sequences (300 × 7 = 2,100).
+    </p>
+  </li>
+</ol>
+
+
+<h2>Analysis period</h2>
+<p>
+The analysis period determines the historical data displayed in the Line plot and Box-whisker plot.
+</p>
+<p>
+For the exceedance probability plots it determines the period over which data analysed.
+</p>
+<p>
+The default start date is 1970, which approximately corresponds to a documented step decrease in annual rainfall on Norfolk Island (Petheram et al., 2020). This period is therefore considered the most appropriate baseline for comparison with contemporary conditions.
+</p>
+
+
+<h2>Plot type</h2>
+<p><strong>Line plot</strong></p>
+<p>
+The line plot displays the median value of the selected water stress metric through time.
+</p>
+<ul>
+  <li><strong>Daily:</strong> Displays daily values.</li>
+  <li><strong>Monthly:</strong> Displays the most severe daily value within each month.</li>
+  <li><strong>Seasonal:</strong> Displays the most severe daily value within each season.</li>
+  <li><strong>Annual:</strong> Displays the most severe daily value within each year.</li>
+</ul>
+
+<p>
+For storage volume, the "most severe" value corresponds to the lowest storage volume. For all other metrics, it corresponds to the highest value.
+</p>
+<p>
+The selected reference date is shown as a red marker.
+</p>
+
+<p><strong>The exceedance probability plot</strong></p>
+<p>
+The exceedance probability plot ranks historical values and presents them as exceedance probabilities and plots the current value for reference.
+</p>
+<p>
+This plot helps users assess how often a particular level of water stress has been equalled or exceeded historically. Similar to line plot it displays the most severe daily value over the selected time step.
+</p>
+<p>
+For example, if under a daily timestep a household failure rate of 20% corresponds to a 25% exceedance probability, then 20% or more households experienced rainwater failure on approximately 25% of days.
+</p>
+<p>
+The median ensemble result is shown as a red line, while the shaded region represents the 25th to 75th percentile range of the ensemble. The selected reference value is shown as a red marker.
+</p>
+
+
+<p><strong>The box-whisker plot</strong></p>
+<p>
+The box-whisker plot compares current water stress to historical conditions and a reference value.
+</p>
+<ul>
+  <li><strong>Daily:</strong> Compares the selected day's value with the corresponding day in previous years.</li>
+
+  <li><strong>Monthly:</strong> Compares the selected value with the most severe daily value within a 30-day window centred on the reference date in previous years.</li>
+
+  <li><strong>Seasonal:</strong> Compares the selected value with the most severe daily value within the corresponding season of previous years.</li>
+
+  <li><strong>Annual:</strong> Compares the selected value with the most severe daily value within each previous year.</li>
+</ul>
+
+<p>
+The box-and-whisker plots display the 5th, 25th, 50th, 75th, and 95th percentiles of the model ensemble.
+</p>
+<p>
+The reference value is displayed using a red line and shaded band representing the median and interquartile range (25th to 75th percentile) for the selected reference date.
+</p>
+
+<h2>Reference date</h2>
+<p>The reference date allows users to display modelled water stress conditions for a specific day and use that day as a reference for comparison with current levels of water stress and water stress at other times.</p>
+
+<h2>Rainfall timeseries tab</h2>
+<p>The Rainfall Time Series tab displays rainfall observations recorded by the Bureau of Meteorology at Norfolk Island Airport.</p>
+<p>Users can select different time steps for visualisation.</p>
+<p>In Projection Mode, the right-hand panel displays the seven historical rainfall sequences used to generate future water stress projections.</p>
+
+
+
+<h2>Important Considerations</h2>
+<p>
+Users should review the description of the underlying RHRWS model in Petheram et al. (2020) before interpreting results.
+</p>
+<p>
+The NICWSM is a simplified representation of real-world household water systems. Model parameters were configured using data collected on Norfolk Island in 2020. Consequently, the model is most reliable for assessing current water stress relative to historical conditions. Absolute estimates of water stress should be interpreted with caution.
+</p>
+<p>
+Anecdotal evidence suggests that some households have increased their rainwater storage capacity since 2020. As these changes are not currently represented in the model, the NICWSM may provide conservative estimates of water stress.
+</p>
+
+
+
+<h2>References</h2>
+
+<ul class="references">
+    <li>
+        ABS (2016) <em>Census of population and housing (Census)</em>. Australian Bureau of Statistics. Retrieved https://www.abs.gov.au/websitedbs/censushome.nsf/home/2016 on 20 March 2020.
+    </li>
+
+    <li>
+        Petheram C, Taylor A, Hughes J, Philip S, Tavener N, Greenwood D, Taylor N, Wilson PR, Raiber M, Turnadge C, Yang A, Seo L, Davies P, Vanderzalm J, Davis A, Crane P, Gallant J, Ahmed W, Rogers L, Ticehurst C, Marvanek S, Christoph G, Bui E, Grice T, Crosbie R, Metcalfe S, Fitzpatrick R, Schepen A, Levick S, Nobbs C, Cahill K, Vaze J (2020).
+        <em>Norfolk Island Water Resource Assessment. A report to the Australian Government from the CSIRO Norfolk Island Water Resource Assessment team</em>.
+        CSIRO, Australia.
+    </li>
+</ui>
+
+</body>
+
+
+</html>

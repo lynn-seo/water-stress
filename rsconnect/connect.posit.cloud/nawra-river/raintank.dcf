@@ -1,0 +1,10 @@
+name: raintank
+title:
+username: nawra-river
+account: nawra-river
+server: connect.posit.cloud
+hostUrl: https://api.connect.posit.cloud/v1
+appId: 01a206e6-c251-b95a-7aa0-c9b101229513
+bundleId:
+url: https://connect.posit.cloud/nawra-river/content/01a206e6-c251-b95a-7aa0-c9b101229513
+version: 1

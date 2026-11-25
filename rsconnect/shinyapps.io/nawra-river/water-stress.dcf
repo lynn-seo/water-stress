@@ -1,0 +1,10 @@
+name: water-stress
+title: water-stress
+username: nawra-river
+account: nawra-river
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 17500260
+bundleId: 12856228
+url: https://nawra-river.shinyapps.io/water-stress/
+version: 1

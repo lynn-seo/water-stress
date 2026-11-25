@@ -1,0 +1,11 @@
+name: water-stress
+title:
+username: nawra-river
+account: nawra-river
+server: connect.posit.cloud
+hostUrl: https://api.connect.posit.cloud/v1
+appId: 01a20b2b-ea14-3206-8b74-1ce1128d6214
+appGuid:
+bundleId:
+url: https://connect.posit.cloud/nawra-river/content/01a20b2b-ea14-3206-8b74-1ce1128d6214
+version: 1
